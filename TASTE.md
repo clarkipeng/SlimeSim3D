@@ -9,4 +9,3 @@ Read `~/.agentworld/lab/taste.md` first; this file refines it for this repo.
 - Real time is the point. A look ships only when it runs live in the Unity project (60 fps at 1080p), not as an offline render.
 - Show a live real-time capture on the wall before anything is final, and keep the item open until the PI has seen it.
 - Real simulation only: every frame comes from the sim; never AI-generated or AI-edited.
-- Try looks with LiveCapture's `-look` and `-sim` overrides; change Clark's tuned assets only when he asks.
