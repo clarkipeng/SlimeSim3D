@@ -153,6 +153,7 @@ public class LiveCapture : MonoBehaviour
 
     static object Parse(System.Type type, string value)
     {
+        if (type == typeof(bool)) return bool.Parse(value);
         if (type == typeof(int)) return int.Parse(value);
         if (type == typeof(float)) return F(value);
         if (type.IsEnum) return System.Enum.Parse(type, value);

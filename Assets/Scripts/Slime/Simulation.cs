@@ -113,6 +113,7 @@ public class Simulation : MonoBehaviour
 
 		compute.SetInt("resolution", settings.resolution);
 		compute.SetInt("boundaryRadius", settings.boundaryRadius);
+		compute.SetInt("respawn", settings.respawn ? 1 : 0);
 	}
 
 
