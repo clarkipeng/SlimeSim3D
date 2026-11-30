@@ -11,6 +11,8 @@ public class SlimeSettings : ScriptableObject
 	public int boundaryRadius = 150;
 	public int numAgents = 100;
 	public Simulation.SpawnMode spawnMode;
+	[Tooltip("Agents that reach the boundary restart at the centre instead of bouncing.")]
+	public bool respawn;
 
 	[Header("Trail Settings")]
 	public float trailWeight = 1;

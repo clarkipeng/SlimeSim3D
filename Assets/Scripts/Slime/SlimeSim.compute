@@ -15,6 +15,7 @@ uint numAgents;
 
 int resolution;
 int boundaryRadius;
+int respawn; // 1: an agent that leaves the volume restarts at its centre
 
 half trailWeight;
 
@@ -138,6 +139,11 @@ void Update (uint3 id : SV_DispatchThreadID)
 		}
         agent.direction = normalize(randDir);
     }
+
+	if (respawn && (outsideSphere || outsideBox))
+	{
+		newPos = center;
+	}
 
 	WriteTrailMap[int3(newPos)] += trailWeight;
 	
