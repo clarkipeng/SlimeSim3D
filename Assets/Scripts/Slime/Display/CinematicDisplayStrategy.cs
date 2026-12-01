@@ -10,6 +10,8 @@ public class CinematicDisplayStrategy : IsosurfaceDisplayStrategy
     [Header("Key Light")]
     public float keyIntensity = 1f;
     [Range(0, 1)] public float selfShadow = 0.6f;
+    [Tooltip("0 colours the slime by distance from the centre (primary at the core). Above 0 it colours by trail density: primary where the density is this far above the surface threshold, secondary at the surface threshold.")]
+    public float densityColor = 0f;
     public float lightSize = 0.08f; // tangent of the light's angular radius: shadow softness
 
     [Header("Ground")]
@@ -83,6 +85,7 @@ public class CinematicDisplayStrategy : IsosurfaceDisplayStrategy
         shader.SetFloat("keyIntensity", keyIntensity);
         shader.SetFloat("lightSize", lightSize);
         shader.SetFloat("selfShadow", selfShadow);
+        shader.SetFloat("densityColor", densityColor);
 
         shader.SetFloat("groundY", -(float)settings.boundaryRadius / settings.resolution - groundGap);
         shader.SetFloat("groundGloss", groundGloss);
