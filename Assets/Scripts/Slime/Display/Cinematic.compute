@@ -22,6 +22,7 @@ float4 lightColor, frontColor, backColor;
 float keyIntensity;
 float lightSize;  // tangent of the key light's angular radius: sets shadow softness
 float selfShadow; // 0 = unshadowed project shading, 1 = full shadows
+float densityColor; // 0: colour by distance from the centre; >0: by trail density, reaching frontColor this far above the surface threshold
 
 // Occupancy mip chain for cone-traced soft shadows: level L averages 2^L voxels per side.
 Texture3D<float> OccMap;
@@ -194,7 +195,10 @@ float3 ShadeSlime(float3 p, float3 rd)
         float k = lerp(1, LightVisibility(p - 0.5 + n * (2.0 / resolution)), selfShadow);
         diff *= k; spec *= k;
     }
-    float3 obj = lerp(frontColor.rgb, backColor.rgb, saturate(length(p - 0.5) * 2));
+    // Density is sampled two voxels inside the surface, where thick, busy strands are denser than thin ones.
+    float t = densityColor > 0 ? 1 - saturate((Density(p - n * (2.0 / resolution)) - surfaceThreshold) / densityColor)
+                               : saturate(length(p - 0.5) * 2);
+    float3 obj = lerp(frontColor.rgb, backColor.rgb, t);
     return obj * (diff + lightAmb) + lightColor.rgb * spec;
 }
 
