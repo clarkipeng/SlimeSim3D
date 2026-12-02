@@ -104,3 +104,5 @@ InitTestScene*.unity*
 # *.compute.meta
 
 .vscode/
+# site-clips.sh output
+Tools/Capture/out/
